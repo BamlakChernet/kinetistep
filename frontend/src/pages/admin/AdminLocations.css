@@ -1,0 +1,36 @@
+.admin-locations { display: flex; flex-direction: column; min-height: 100vh; }
+
+.locations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.loc-detail { display: flex; flex-direction: column; gap: 0; }
+
+.loc-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13px;
+}
+
+.loc-detail-row:last-child { border-bottom: none; }
+
+.loc-detail-row span:first-child { color: var(--text-muted); font-weight: 500; }
+.loc-detail-row span:last-child  { color: var(--text-primary); font-weight: 600; }
+
+.add-loc-form { display: flex; flex-direction: column; gap: 16px; }
+
+.empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 60px;
+  color: var(--text-muted);
+  font-size: 14px;
+}

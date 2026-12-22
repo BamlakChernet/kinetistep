@@ -1,0 +1,70 @@
+
+
+.admin-reports { display: flex; flex-direction: column; min-height: 100vh; }
+
+.report-download-card { border-color: var(--color-primary); }
+
+.report-download-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.report-file-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--color-primary-soft);
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-strong);
+  flex-shrink: 0;
+}
+
+.report-download-info { flex: 1; min-width: 240px; }
+
+.report-title {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.report-desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+
+.report-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.report-download-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.report-download-error {
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+  text-align: right;
+  max-width: 220px;
+}
+
+.hour-table-wrap { margin-top: var(--spacing-md); }
+
+@media (max-width: 700px) {
+  .report-download-actions { width: 100%; align-items: stretch; }
+  .report-download-error { text-align: left; max-width: none; }
+}

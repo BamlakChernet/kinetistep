@@ -1,0 +1,41 @@
+.period-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.period-part {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.period-part-head { display: flex; align-items: center; gap: 8px; }
+
+.period-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.period-label { font-size: var(--font-size-sm); font-weight: 700; color: var(--text-primary); }
+
+.period-hours { font-size: var(--font-size-xs); color: var(--text-muted); margin-left: auto; }
+
+.period-steps {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.period-bar-bg {
+  height: 5px;
+  background: var(--bg-card);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.period-bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+
+.period-share { font-size: var(--font-size-xs); color: var(--text-muted); }

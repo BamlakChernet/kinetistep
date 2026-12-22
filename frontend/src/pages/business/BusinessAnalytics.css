@@ -1,0 +1,4 @@
+.business-analytics { display: flex; flex-direction: column; min-height: 100vh; }
+
+@media (max-width: 900px) { .dash-row-two { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .biz-stats-grid { grid-template-columns: 1fr 1fr; } }

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KinetiStep Smart Tile (demo dashboard)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, exact, newspaper graphics desk - numbers first, no decoration
+   IDEA: the meter panel of a street-side power cabinet: one reading per window
+   PICTURE: the footstep chart, large, right under the headline figures
+   COLOUR and TYPE: white ground, ink #101418, one warm-yellow slab for the key figure; Manrope
+   LAYOUT: status line, finding, KPI grid, two charts, control + log, settings at the end */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5b6570,#9aa5b1);
+--line:light-dark(#e3e7eb,#26303a);--card:light-dark(#f6f8fa,#161d24);--y:#ffd84a;--yi:#101418;--bl:light-dark(#2563eb,#6ea8ff);--rd:light-dark(#d9362b,#ff7b70);--gr:light-dark(#1f8a4c,#5fd18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:20px;margin:0 0 10px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mut)}
+.live .dot{background:var(--gr)}.demo .dot{background:var(--y)}.off .dot{background:var(--rd)}
+.finding{font-size:clamp(18px,2.2vw,22px);margin:14px 0 0;max-width:62ch;color:var(--ink)}
+.mut{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.k b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.k span{font-size:14px;color:var(--mut)}
+.k.key{background:var(--y);border-color:var(--y);color:var(--yi)}.k.key span{color:#3b3a30}
+.meter{height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--gr)}
+.lamp{display:flex;gap:12px;align-items:center}.lamp svg{flex:none}
+.charts{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.fig{position:relative;min-height:300px;border:1px solid var(--line);border-radius:12px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;color:var(--ink);font:600 16px Manrope,sans-serif;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+details{border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+label{font-size:14px;color:var(--mut);display:block}
+input{width:100%;font:16px Manrope,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 16px Manrope,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.msg{font-size:14px;min-height:20px;margin-top:6px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.charts,.lower{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.glow{transition:opacity .4s}}
+</style>
+</head>
+<body>
+<main>
+<section class="band">
+  <div class="top">
+    <h1>Smart Tile <span id="tid">tile-01</span></h1>
+    <span id="status" class="pill demo"><span class="dot"></span><span id="stxt">Connecting…</span></span>
+  </div>
+  <p class="finding" id="finding">Waiting for data from the tile…</p>
+  <p class="mut" id="updated">&nbsp;</p>
+
+  <div class="grid">
+    <div class="k key"><span>Footsteps counted</span><b id="kSteps">–</b><span id="kStepsSub">&nbsp;</span></div>
+    <div class="k"><span>Energy harvested into battery</span><b id="kEnergy">–</b><span id="kEnergySub">&nbsp;</span></div>
+    <div class="k"><span>Battery voltage</span><b id="kBat">–</b><div class="meter"><i id="kBatBar" style="width:0%"></i></div><span id="kBatSub">&nbsp;</span></div>
+    <div class="k"><span>Charge current · power</span><b id="kCur">–</b><span id="kPow">&nbsp;</span></div>
+    <div class="k"><span>Energy from last step</span><b id="kStep">–</b><span>stored between the last two steps</span></div>
+    <div class="k"><span>Generator capacitor (C1)</span><b id="kCap">–</b><span id="kCapSub">voltage across the generator capacitor</span></div>
+    <div class="k lamp">
+      <svg width="46" height="64" viewBox="0 0 46 64" aria-hidden="true"><rect x="21" y="18" width="4" height="44" fill="currentColor" opacity=".5"/><rect x="10" y="60" width="26" height="4" rx="2" fill="currentColor" opacity=".5"/><path d="M8 18h30l-6-8H14z" fill="currentColor"/><ellipse class="glow" id="glow" cx="23" cy="22" rx="14" ry="5" fill="#ffd84a" opacity="0"/></svg>
+      <div><span>Street light</span><b id="kLight">–</b><span id="kLvd">&nbsp;</span></div>
+    </div>
+    <div class="k"><span>Link · uptime</span><b id="kRssi">–</b><span id="kUp">&nbsp;</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="charts">
+    <div><h2>Footsteps per interval</h2><div class="fig" id="figSteps"><svg id="svgSteps"></svg></div><p class="mut" id="stepsNote">&nbsp;</p></div>
+    <div><h2>Battery voltage and charge current</h2><div class="fig" id="figBat"><svg id="svgBat"></svg></div><p class="mut"><span style="color:var(--bl)">■</span> battery V &nbsp; <span style="color:var(--rd)">■</span> charge mA</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="lower">
+    <div>
+      <h2>Street light mode</h2>
+      <div class="seg" role="group" aria-label="Light mode">
+        <button id="mAuto" data-m="auto">Auto</button><button id="mOn" data-m="on">On</button><button id="mOff" data-m="off">Off</button>
+      </div>
+      <p class="mut">Auto lights the LED while people are walking. The battery cut-off (off below 6.0 V, back on above 6.3 V) still applies in every mode. The setting is stored on the server and sent back to the tile in the reply to its next upload. It only takes effect if the tile firmware reads it.</p>
+      <p class="msg" id="modeMsg"></p>
+    </div>
+    <div>
+      <h2>Recent uploads</h2>
+      <div class="scroll"><table><thead><tr><th>Time</th><th>Steps</th><th>Battery V</th><th>mA</th><th>mWh</th><th>Light</th></tr></thead><tbody id="logBody"><tr><td colspan="6">No data yet</td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <details id="setup">
+    <summary>Connection settings</summary>
+    <div class="form">
+      <div><label for="cUrl">API base URL (blank = this server)</label><input id="cUrl" placeholder="http://127.0.0.1:8000"></div>
+      <div><label for="cId">Tile ID</label><input id="cId" value="tile-01"></div>
+    </div>
+    <div class="row"><button class="btn" id="bSave">Connect</button></div>
+    <p class="msg" id="cfgMsg"></p>
+    <p class="mut">Reads /api/tiles/&lt;tile ID&gt;/live, /series, /log and /control from the FastAPI backend. All numbers on this page are calculated by the server; the page only draws them.</p>
+  </details>
+</section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let cfg = {base: store.get('ks_base') ?? '', id: store.get('ks_id') || 'tile-01'};
+let live = null, series = null, logRows = [], mode = 'auto', timers = [];
+
+const f = (v,d=2) => (v==null||isNaN(v)) ? '–' : Number(v).toFixed(d);
+const fmtInt = v => (v==null||isNaN(v)) ? '–' : Math.round(v).toLocaleString();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api = p => cfg.base.replace(/\/$/,'') + '/api/tiles/' + encodeURIComponent(cfg.id) + p;
+function setStatus(kind, text){ $('status').className='pill '+kind; $('stxt').textContent=text; }
+async function getJSON(u){ const r=await fetch(u,{cache:'no-store'}); if(!r.ok) throw new Error(r.status===404?'no data for this tile yet':'HTTP '+r.status); return r.json(); }
+
+async function pollLive(){
+  try{
+    live = await getJSON(api('/live')); mode = live.light_mode || mode;
+    if(live.status==='online') setStatus('live','Live');
+    else if(live.status==='stale') setStatus('demo','Stale · last seen '+live.age_s+' s ago');
+    else setStatus('off','Offline · last seen '+Math.round(live.age_s/60)+' min ago');
+    render();
+  }catch(e){ setStatus('off','Offline · '+e.message); }
+}
+async function pollCharts(){
+  try{
+    series = await getJSON(api('/series?bucket=5m&hours=3'));
+    logRows = (await getJSON(api('/log?limit=12'))).readings;
+    render();
+  }catch(e){ /* status pill already shows the problem */ }
+}
+async function setMode(m){
+  mode = m; paintMode();
+  try{
+    const r = await fetch(api('/control'),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({light_mode:m})});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    $('modeMsg').textContent='Saved. Sent to the tile in the reply to its next upload.';
+  }catch(e){ $('modeMsg').textContent='Could not save: '+e.message; }
+}
+
+function paintMode(){ for(const b of document.querySelectorAll('.seg button')){ b.classList.toggle('on',b.dataset.m===mode); b.setAttribute('aria-pressed',b.dataset.m===mode); } }
+
+function render(){
+  $('tid').textContent = cfg.id;
+  paintMode();
+  if(live){
+    const L = live;
+    $('kSteps').textContent = fmtInt(L.steps_all_time);
+    $('kStepsSub').textContent = series ? fmtInt(series.total_steps)+' steps in the last 3 h' : ' ';
+    $('kEnergy').textContent = Number(L.energy_mwh_total).toLocaleString(undefined,{maximumFractionDigits:L.energy_mwh_total>=100?1:3})+' mWh';
+    $('kEnergySub').textContent = Number(L.energy_j_total).toLocaleString(undefined,{maximumFractionDigits:1})+' J'+(L.avg_mj_per_step!=null?' · '+f(L.avg_mj_per_step,0)+' mJ per step on average':'');
+    $('kBat').textContent = f(L.battery_v,2)+' V';
+    $('kBatBar').style.width = L.battery_pct+'%';
+    $('kBatBar').style.background = L.battery_state==='cutoff'?'var(--rd)':L.battery_state==='low'?'var(--y)':'var(--gr)';
+    $('kBatSub').textContent = L.battery_note+' · '+L.battery_pct+' %';
+    $('kCur').textContent = f(L.charge_ma,1)+' mA';
+    $('kPow').textContent = f(L.power_mw,0)+' mW into the battery';
+    $('kStep').textContent = L.last_step_mj!=null ? f(L.last_step_mj,0)+' mJ' : '–';
+    $('kCap').textContent = f(L.vcap_v,1)+' V';
+    $('kLight').textContent = L.light_on?'On':'Off';
+    $('glow').setAttribute('opacity', L.light_on?'1':'0');
+    $('kLvd').textContent = (L.battery_state==='cutoff'?'Battery protection active':'Battery OK')+' · mode '+L.light_mode;
+    $('kRssi').textContent = L.rssi_dbm!=null ? L.rssi_dbm+' dBm' : '–';
+    $('kUp').textContent = 'up '+L.uptime_text+(L.reboots?' · '+L.reboots+' reboot(s) seen':'');
+    $('updated').textContent = 'Last update '+new Date(L.last_seen_at).toLocaleTimeString();
+    $('finding').textContent = L.headline;
+  }
+  $('logBody').innerHTML = logRows.map(r=>'<tr><td>'+esc(r.time_local)+(r.reboot_detected?' ⟲':'')+(r.seq_gap?' ⚠':'')+'</td><td>'+esc(fmtInt(r.steps))+'</td><td>'+esc(f(r.battery_v,2))+'</td><td>'+esc(f(r.charge_ma,1))+'</td><td>'+esc(f(r.energy_mwh,3))+'</td><td>'+(r.light_on?'On':'Off')+'</td></tr>').join('') || '<tr><td colspan="6">No uploads yet</td></tr>';
+  drawSteps(); drawBat();
+}
+
+function axes(W,H,P,ymin,ymax,labels,unit,color){
+  let s=''; const narrow=W<520;
+  for(let i=0;i<=4;i++){ const y=P.t+(H-P.t-P.b)*i/4, val=ymax-(ymax-ymin)*i/4;
+    s+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/>';
+    if(!narrow||i%2===0) s+='<text x="'+(P.l-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="'+(color||'var(--mut)')+'">'+esc(val.toFixed(unit))+'</text>'; }
+  const n=narrow?3:5; for(let i=0;i<=n;i++){ const k=Math.round((labels.length-1)*i/n), x=P.l+(W-P.l-P.r)*(labels.length>1?k/(labels.length-1):0);
+    s+='<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="var(--mut)">'+esc(labels[k]||'')+'</text>'; }
+  return s;
+}
+function drawSteps(){
+  const svg=$('svgSteps'), W=svg.clientWidth, H=svg.clientHeight; if(!W||!series){ svg.innerHTML=''; return; }
+  const pts=series.points, P={l:44,r:14,t:16,b:30}, nb=pts.length;
+  const ymax=Math.max(5,Math.ceil(Math.max(...pts.map(p=>p.steps||0))/5)*5), bw=(W-P.l-P.r)/nb;
+  let s=axes(W,H,P,0,ymax,pts.map(p=>p.label),0);
+  pts.forEach((p,i)=>{
+    if(p.gap){ s+='<rect x="'+(P.l+i*bw+1)+'" y="'+(H-P.b-4)+'" width="'+Math.max(1,bw-2)+'" height="4" fill="var(--mut)" opacity=".35"><title>'+esc(p.label)+': no data (offline)</title></rect>'; return; }
+    const h=(H-P.t-P.b)*p.steps/ymax;
+    s+='<rect x="'+(P.l+i*bw+1)+'" y="'+(H-P.b-h)+'" width="'+Math.max(1,bw-2)+'" height="'+h+'" fill="'+(p.reboot?'#d9362b':'#e0b400')+'"><title>'+esc(p.label)+': '+p.steps+' steps'+(p.reboot?' (tile rebooted)':'')+'</title></rect>';
+  });
+  svg.innerHTML=s; $('stepsNote').textContent=series.note+' Red bar = tile rebooted. Grey tick = no data (offline), not zero.';
+}
+function drawBat(){
+  const svg=$('svgBat'), W=svg.clientWidth, H=svg.clientHeight; if(!W||!series){ svg.innerHTML=''; return; }
+  const all=series.points, pts=all.filter(p=>!p.gap); if(pts.length<2){ svg.innerHTML=''; return; }
+  const P={l:44,r:44,t:16,b:30};
+  const vs=pts.map(p=>p.battery_v), vmin=Math.floor(Math.min(...vs)*10)/10-0.1, vmax=Math.ceil(Math.max(...vs)*10)/10+0.1;
+  const imax=Math.max(10,Math.ceil(Math.max(...pts.map(p=>p.charge_ma||0))/10)*10);
+  const X=i=>P.l+(W-P.l-P.r)*i/Math.max(1,all.length-1), Yv=v=>P.t+(H-P.t-P.b)*(vmax-v)/(vmax-vmin), Yi=v=>P.t+(H-P.t-P.b)*(imax-v)/imax;
+  let s=axes(W,H,P,vmin,vmax,all.map(p=>p.label),1,'var(--bl)');
+  for(let i=0;i<=4;i++){ const y=P.t+(H-P.t-P.b)*i/4; if(W>=520||i%2===0) s+='<text x="'+(W-P.r+6)+'" y="'+(y+4)+'" font-size="12" fill="var(--rd)">'+Math.round(imax*(1-i/4))+'</text>'; }
+  const line=(key,Y,col,w,op)=>{ let d='',pen=false; all.forEach((p,i)=>{ if(p.gap||p[key]==null){pen=false;return;} d+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(p[key]).toFixed(1); pen=true; }); return '<path fill="none" stroke="'+col+'" stroke-width="'+w+'" opacity="'+op+'" d="'+d+'"/>'; };
+  s+=line('charge_ma',Yi,'var(--rd)',1.5,.75)+line('battery_v',Yv,'var(--bl)',2.5,1);
+  if(vmin<6.0&&vmax>6.0) s+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+Yv(6)+'" y2="'+Yv(6)+'" stroke="var(--rd)" stroke-dasharray="4 4"/>';
+  svg.innerHTML=s;
+}
+new ResizeObserver(drawSteps).observe($('figSteps'));
+new ResizeObserver(drawBat).observe($('figBat'));
+
+function start(){
+  timers.forEach(clearInterval); timers=[];
+  setStatus('demo','Connecting…'); pollLive(); pollCharts();
+  timers.push(setInterval(pollLive,5000), setInterval(pollCharts,15000));
+}
+$('cUrl').value=cfg.base; $('cId').value=cfg.id;
+$('bSave').addEventListener('click',()=>{
+  cfg={base:$('cUrl').value.trim(), id:$('cId').value.trim()||'tile-01'};
+  store.set('ks_base',cfg.base); store.set('ks_id',cfg.id);
+  $('cfgMsg').textContent='Connecting to '+(cfg.base||'this server')+' …'; live=null; series=null; logRows=[]; start();
+});
+for(const b of document.querySelectorAll('.seg button')) b.addEventListener('click',()=>setMode(b.dataset.m));
+start();
+}
+</script>
+</body>
+</html>

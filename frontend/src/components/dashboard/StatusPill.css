@@ -1,0 +1,29 @@
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-full);
+  padding: 4px 13px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  font-variant-numeric: tabular-nums;
+}
+
+.status-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.status-online .status-pill-dot { background: var(--color-success); }
+.status-stale .status-pill-dot { background: var(--color-warning); }
+.status-offline .status-pill-dot { background: var(--color-danger); }
+
+.status-online { color: var(--color-success); }
+.status-stale { color: var(--color-warning); }
+.status-offline { color: var(--color-danger); }

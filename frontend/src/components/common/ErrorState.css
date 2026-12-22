@@ -1,0 +1,36 @@
+.error-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+}
+
+.error-state-compact {
+  padding: 14px;
+  background: transparent;
+  border: 1px dashed var(--border-color-light);
+}
+
+.error-state-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.error-state-icon { color: var(--color-danger); display: flex; }
+
+.error-state-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.error-state-hint {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  margin-top: 2px;
+}

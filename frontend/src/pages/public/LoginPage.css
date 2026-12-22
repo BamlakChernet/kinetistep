@@ -1,0 +1,175 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  background: var(--bg-main);
+}
+
+.login-glow {
+  position: fixed;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 580px;
+  height: 440px;
+  background: radial-gradient(ellipse at center, var(--color-primary-softer) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.login-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--border-radius-xl);
+  padding: 36px;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  z-index: 1;
+  animation: loginSlideUp 0.3s ease both;
+}
+
+@keyframes loginSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.login-logo-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--color-primary);
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-primary);
+}
+
+.login-heading {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 7px;
+}
+
+.login-sub {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.login-demo-note {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  background: var(--bg-input);
+  border: 1px dashed var(--border-color-light);
+  border-radius: var(--border-radius);
+  padding: 9px 12px;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.login-demo-note strong { color: var(--text-secondary); }
+
+.login-form { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+
+.login-demo { border-top: 1px solid var(--border-color); padding-top: 18px; margin-bottom: 18px; }
+
+.demo-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+.demo-btns { display: flex; gap: 10px; }
+
+.demo-btn {
+  flex: 1;
+  padding: 8px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--border-radius);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.demo-btn:hover { background: var(--color-primary-soft); border-color: var(--color-primary); color: var(--color-primary-strong); }
+
+.demo-hint { font-size: 10px; color: var(--text-muted); text-align: center; margin-top: 7px; }
+
+.login-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  justify-content: center;
+  transition: color var(--transition-fast);
+  text-decoration: none;
+}
+
+.login-back:hover { color: var(--color-primary-strong); text-decoration: none; }
+
+.login-section { margin-bottom: 20px; }
+
+.login-section-heading {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.login-divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 20px 0;
+}
+
+.login-create-account {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-top: 12px;
+  text-align: center;
+}
+
+.login-create-link {
+  color: var(--color-primary-strong);
+  font-weight: 600;
+}
+
+.login-create-link:hover { text-decoration: underline; }
+
+.login-session-expired-banner {
+  background: var(--color-warning-soft);
+  border: 1px solid var(--color-warning-soft);
+  border-left: 3px solid var(--color-warning);
+  border-radius: var(--border-radius);
+  padding: 10px 14px;
+  font-size: var(--font-size-sm);
+  color: var(--color-warning);
+  font-weight: 600;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}

@@ -1,0 +1,168 @@
+
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-primary: #3b8ec4;
+  --color-primary-strong: #5aa8dc;
+  --color-primary-soft: rgba(59, 142, 196, 0.16);
+  --color-primary-softer: rgba(59, 142, 196, 0.09);
+  --color-on-primary: #06131d;
+
+  --color-accent: #e88c4c;
+  --color-accent-soft: rgba(232, 140, 76, 0.16);
+
+  --color-success: #2fa872;
+  --color-success-soft: rgba(47, 168, 114, 0.15);
+  --color-warning: #d9a036;
+  --color-warning-soft: rgba(217, 160, 54, 0.15);
+  --color-danger: #e05b52;
+  --color-danger-soft: rgba(224, 91, 82, 0.15);
+  --color-info: #4ca3e0;
+  --color-info-soft: rgba(76, 163, 224, 0.15);
+
+  --bg-main: #0f1216;
+  --bg-sidebar: #0b0e11;
+  --bg-card: #151a20;
+  --bg-card-hover: #1b222a;
+  --bg-input: #11151a;
+  --bg-overlay: rgba(6, 9, 12, 0.72);
+
+  --text-primary: #edf1f5;
+  --text-secondary: #a6b1be;
+  --text-muted: #7d8a99;
+
+  --border-color: #232a33;
+  --border-color-light: #313b47;
+
+  --chart-grid: rgba(237, 241, 245, 0.08);
+  --chart-cursor: rgba(237, 241, 245, 0.06);
+  --chart-axis: #8d99a8;
+  --chart-tooltip-bg: #1b222a;
+  --chart-tooltip-border: #313b47;
+  --chart-tooltip-text: #edf1f5;
+  --chart-primary: #4ca3e0;
+  --chart-secondary: #38a89d;
+  --chart-accent: #e88c4c;
+  --chart-danger: #e05b52;
+  --chart-neutral: #3b4654;
+
+  --border-radius-sm: 6px;
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --border-radius-full: 9999px;
+
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 68px;
+
+  --sidebar-nav-label:        var(--text-secondary);
+  --sidebar-nav-icon:         var(--text-secondary);
+  --sidebar-nav-hover-bg:     var(--bg-card);
+  --sidebar-nav-hover-text:   var(--text-primary);
+  --sidebar-nav-active-bg:    var(--color-primary-softer);
+  --sidebar-nav-active-text:  var(--color-primary-strong);
+  --sidebar-nav-active-icon:  var(--color-primary-strong);
+  --sidebar-divider:          var(--border-color);
+  --sidebar-user-name:        var(--text-primary);
+  --sidebar-user-role:        var(--text-muted);
+  --sidebar-logo-name:        var(--text-primary);
+  --sidebar-logo-tagline:     var(--text-muted);
+  --sidebar-toggle-border:    var(--border-color-light);
+  --sidebar-toggle-color:     var(--text-secondary);
+  --sidebar-logout-color:     var(--text-muted);
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 13.5px;
+  --font-size-md: 15px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --font-size-2xl: 28px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.32);
+
+  --transition-fast: 0.14s ease;
+  --transition-base: 0.22s ease;
+
+  --z-sidebar: 100;
+  --z-header: 90;
+  --z-modal: 200;
+  --z-toast: 300;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-primary: #1e6091;
+  --color-primary-strong: #174d75;
+  --color-primary-soft: rgba(30, 96, 145, 0.10);
+  --color-primary-softer: rgba(30, 96, 145, 0.06);
+  --color-on-primary: #ffffff;
+
+  --color-accent: #b85a1c;
+  --color-accent-soft: rgba(184, 90, 28, 0.11);
+
+  --color-success: #1d7f53;
+  --color-success-soft: rgba(29, 127, 83, 0.11);
+  --color-warning: #9e6b0c;
+  --color-warning-soft: rgba(158, 107, 12, 0.12);
+  --color-danger: #b83c34;
+  --color-danger-soft: rgba(184, 60, 52, 0.11);
+  --color-info: #1e6091;
+  --color-info-soft: rgba(30, 96, 145, 0.10);
+
+  --bg-main: #f4f6f8;
+  --bg-sidebar: #ebeef2;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0f3f7;
+  --bg-input: #eef1f5;
+  --bg-overlay: rgba(22, 28, 36, 0.44);
+
+  --text-primary: #161c24;
+  --text-secondary: #475261;
+  --text-muted: #5f6b7a;
+
+  --border-color: #dde2e8;
+  --border-color-light: #c5ccd6;
+
+  --sidebar-nav-label:        #374151;
+  --sidebar-nav-icon:         #5f6b7a;
+  --sidebar-nav-hover-bg:     #e2e7ed;
+  --sidebar-nav-hover-text:   #161c24;
+  --sidebar-nav-active-bg:    rgba(30, 96, 145, 0.10);
+  --sidebar-nav-active-text:  #174d75;
+  --sidebar-nav-active-icon:  #1e6091;
+  --sidebar-divider:          #d5dce4;
+  --sidebar-user-name:        #161c24;
+  --sidebar-user-role:        #5f6b7a;
+  --sidebar-logo-name:        #161c24;
+  --sidebar-logo-tagline:     #5f6b7a;
+  --sidebar-toggle-border:    #c5ccd6;
+  --sidebar-toggle-color:     #475261;
+  --sidebar-logout-color:     #5f6b7a;
+
+  --chart-grid: rgba(22, 28, 36, 0.09);
+  --chart-cursor: rgba(22, 28, 36, 0.06);
+  --chart-axis: #525f70;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #c5ccd6;
+  --chart-tooltip-text: #161c24;
+  --chart-primary: #1e6091;
+  --chart-secondary: #1f7a72;
+  --chart-accent: #b85a1c;
+  --chart-danger: #b83c34;
+  --chart-neutral: #b4beca;
+
+  --shadow-sm: 0 1px 2px rgba(22, 28, 36, 0.06);
+  --shadow-md: 0 4px 12px rgba(22, 28, 36, 0.10);
+}

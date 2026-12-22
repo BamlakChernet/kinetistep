@@ -1,0 +1,49 @@
+.light-control {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.light-head { display: flex; align-items: center; gap: 14px; }
+
+.lamp-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--border-radius);
+  background: var(--bg-input);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.lamp-on { background: var(--color-accent-soft); color: var(--color-accent); }
+
+.light-title { font-size: var(--font-size-sm); font-weight: 700; color: var(--text-primary); }
+.light-state { font-size: var(--font-size-xs); color: var(--text-muted); margin-top: 2px; }
+
+.light-seg {
+  display: flex;
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.light-seg-btn {
+  flex: 1;
+  min-height: 38px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.light-seg-btn.on { background: var(--color-primary); color: var(--color-on-primary); }
+.light-seg-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.light-error { font-size: var(--font-size-sm); color: var(--color-danger); }
+
+.light-note { font-size: var(--font-size-xs); color: var(--text-muted); line-height: 1.55; }

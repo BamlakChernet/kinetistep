@@ -1,0 +1,26 @@
+.empty-state-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 44px 24px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color-light);
+  border-radius: var(--border-radius-lg);
+  text-align: center;
+}
+
+.empty-state-icon { color: var(--text-muted); }
+
+.empty-state-title {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.empty-state-hint {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  max-width: 44ch;
+}

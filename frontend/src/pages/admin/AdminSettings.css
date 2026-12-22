@@ -1,0 +1,95 @@
+.admin-settings { display: flex; flex-direction: column; min-height: 100vh; }
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.settings-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.settings-section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-sidebar);
+  color: var(--text-secondary);
+}
+
+.settings-section-header h3 { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+
+.settings-section-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.toggle {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color-light);
+  position: relative;
+  transition: background var(--transition-base);
+  cursor: pointer;
+}
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  top: 2px;
+  left: 2px;
+  transition: transform var(--transition-base);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.toggle.on {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.toggle.on::after { transform: translateX(18px); }
+
+.system-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 4px 0;
+}
+
+.system-info-row span { color: var(--text-muted); }
+.system-info-row code { color: var(--color-primary); font-size: 11px; }
+
+.settings-hint { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+@media (max-width: 768px) {
+  .settings-layout { grid-template-columns: 1fr; }
+}
