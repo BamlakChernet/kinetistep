@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,13 +29,27 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Smart Tile Backend", version="0.2.0", lifespan=lifespan)
 
+DEFAULT_ALLOWED_ORIGINS = [
+    "https://kinetistep-iot-kinetic-energy-harvester-footfall.ai.studio",
+]
+DEV_ORIGIN_REGEX = r"http://(localhost|127\.0\.0\.1)(:\d+)?"
+
+
+def _parse_allowed_origins(raw: str | None) -> list[str]:
+    if not raw:
+        return list(DEFAULT_ALLOWED_ORIGINS)
+    origins = [item.strip().rstrip("/") for item in raw.split(",") if item.strip()]
+    return origins or list(DEFAULT_ALLOWED_ORIGINS)
+
+
+IS_PRODUCTION = os.environ.get("ENVIRONMENT", "").strip().lower() == "production"
+ALLOWED_ORIGINS = _parse_allowed_origins(os.environ.get("ALLOWED_ORIGINS"))
+ALLOWED_ORIGIN_REGEX = None if IS_PRODUCTION else DEV_ORIGIN_REGEX
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://kinetistep-iot-kinetic-energy-harvester-footfall.ai.studio",
-    ],
-                                                                  
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+    allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=ALLOWED_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

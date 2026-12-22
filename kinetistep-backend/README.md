@@ -16,6 +16,27 @@ this API) and <http://127.0.0.1:8000/docs> for the interactive API docs.
 
 Without `uv`: `pip install fastapi sqlmodel uvicorn` then `python -m uvicorn main:app --reload`.
 
+## Deploy on Render (Free Web Service)
+
+Create a **Web Service** connected to `https://github.com/BamlakChernet/kinetistep` with:
+
+| Setting | Value |
+|---|---|
+| Root Directory | `kinetistep-backend` |
+| Runtime | Python (set `PYTHON_VERSION` matching `pyproject.toml`, `>=3.14`) |
+| Build Command | `pip install uv && uv sync --frozen --no-dev` |
+| Start Command | `uv run --no-dev uvicorn main:app --host 0.0.0.0 --port $PORT` |
+| Health Check Path | `/api/health` |
+
+Required environment variables (set in the Render dashboard, never commit `.env`):
+
+- `ENVIRONMENT=production` (enforces a strong `JWT_SECRET` and disables the automatic localhost CORS regex)
+- `JWT_SECRET=<strong-random-value>` (generate with `python -c "import secrets; print(secrets.token_hex(32))"`)
+- `JWT_EXPIRE_MINUTES=1440` (optional; default is `1440`)
+- `ALLOWED_ORIGINS=https://<your-frontend-domain>` (comma-separated list of allowed frontend origins)
+
+**SQLite free-tier note:** This backend uses local SQLite (`smart_tile.db`). On Render's free web service, the filesystem is ephemeral, so SQLite data (registered users, orders, and tile readings) resets when the service restarts, redeploys, or spins down.
+
 ## Demo in 3 commands
 
 ```bash
